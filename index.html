@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Dashboard Superstore</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,300;0,400;0,700;1,700&family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">
+          <span class="logo-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <path d="M7 15v-3" />
+              <path d="M11 15V9" />
+              <path d="M15 15v-5" />
+              <path d="M6 17h12" />
+            </svg>
+          </span>
+          <span>Dashboard Superstore</span>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-header-row">
+            <div class="filter-header">Filters</div>
+            <button type="button" id="clearFilter" class="clear-filter-btn">
+              Clear
+            </button>
+          </div>
+
+          <!-- YEAR -->
+          <div class="filter-card">
+            <div class="filter-card-header">
+              <label>Year</label>
+              <button
+                type="button"
+                class="filter-card-toggle"
+                aria-label="Toggle Year filter"
+                aria-expanded="true"
+              >
+                −
+              </button>
+            </div>
+
+            <div class="filter-card-body">
+              <select id="yearFilter">
+                <option value="all">All Years</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- QUARTER -->
+          <div class="filter-card">
+            <div class="filter-card-header">
+              <label>Quarter</label>
+              <button
+                type="button"
+                class="filter-card-toggle"
+                aria-label="Toggle Quarter filter"
+                aria-expanded="true"
+              >
+                −
+              </button>
+            </div>
+
+            <div class="filter-card-body">
+              <div class="checkbox-group quarter-group">
+                <label> <input type="checkbox" value="Q1" /> Q1 </label>
+
+                <label> <input type="checkbox" value="Q2" /> Q2 </label>
+
+                <label> <input type="checkbox" value="Q3" /> Q3 </label>
+
+                <label> <input type="checkbox" value="Q4" /> Q4 </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATEGORY -->
+          <div class="filter-card">
+            <div class="filter-card-header">
+              <label>Category</label>
+              <button
+                type="button"
+                class="filter-card-toggle"
+                aria-label="Toggle Category filter"
+                aria-expanded="true"
+              >
+                −
+              </button>
+            </div>
+
+            <div class="filter-card-body">
+              <div class="checkbox-group category-group">
+                <label>
+                  <input type="checkbox" value="Furniture" />
+                  Furniture
+                </label>
+
+                <label>
+                  <input type="checkbox" value="Technology" />
+                  Technology
+                </label>
+
+                <label>
+                  <input type="checkbox" value="Office Supplies" />
+                  Office Supplies
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOMER SEGMENT -->
+          <div class="filter-card">
+            <div class="filter-card-header">
+              <label>Customer Segment</label>
+              <button
+                type="button"
+                class="filter-card-toggle"
+                aria-label="Toggle Customer Segment filter"
+                aria-expanded="true"
+              >
+                −
+              </button>
+            </div>
+
+            <div class="filter-card-body">
+              <div class="checkbox-group segment-group">
+                <label>
+                  <input type="checkbox" value="Consumer" />
+                  Consumer
+                </label>
+
+                <label>
+                  <input type="checkbox" value="Corporate" />
+                  Corporate
+                </label>
+
+                <label>
+                  <input type="checkbox" value="Home Office" />
+                  Home Office
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- BUTTON -->
+          <button id="applyFilter">Apply Filters</button>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main-content">
+        <div class="topbar">
+          <h1>Radial Tidy Tree</h1>
+        </div>
+        <!-- STATS -->
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon stat-icon-records" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 19.5V4.5" />
+                  <path d="M8 19.5V10" />
+                  <path d="M12 19.5V7" />
+                  <path d="M16 19.5V13" />
+                  <path d="M20 19.5H4" />
+                </svg>
+              </div>
+              <h3>Total Records</h3>
+            </div>
+            <p id="totalRecords">0</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon stat-icon-sales" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="12" y1="2" x2="12" y2="22" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <h3>Total Sales</h3>
+            </div>
+            <p id="totalSales">0</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon stat-icon-profit" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <h3>Total Profit</h3>
+            </div>
+            <p id="totalProfit">0</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon stat-icon-customers" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Total Customers</h3>
+            </div>
+            <p id="totalCustomers">0</p>
+          </div>
+        </div>
+        <div class="chart-container">
+          <button id="fitButton" class="floating-fit-btn">⛶ Fit Screen</button>
+          <svg id="chart"></svg>
+        </div>
+      </main>
+    </div>
+    <!-- TOOLTIP -->
+    <div id="tooltip"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
